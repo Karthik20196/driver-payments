@@ -1,16 +1,86 @@
-# React + Vite
+# 🚚 Driver Payments Module
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A web application to manage driver payments with **Batta (weekly)** and **Salary (monthly)** components, built as part of an interview assessment.
+---
+## 📌 Problem Overview
 
-Currently, two official plugins are available:
+Drivers are paid per trip using two components:
+- **Batta** – daily expense component, settled weekly
+- **Salary** – fixed earning component, settled monthly
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Each driver can choose one of the following payment preferences:
+- **Batta only**
+- **Salary only**
+- **Batta + Salary**
 
-## React Compiler
+Based on the driver’s preference, trip earnings are calculated and stored.  
+The system supports weekly and monthly settlements and maintains a complete settlement history.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## ✨ Features
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- Route-based payment configuration (Batta + Salary per trip)
+- Driver payment preferences (Batta / Salary / Both)
+- Trip-based earnings calculation
+- **Weekly settlement** for Batta payments
+- **Monthly settlement** for Salary payments
+- Prevention of duplicate settlements
+- Settlement history with date and payment breakdown
+- Dashboard showing:
+  - Pending Batta
+  - Pending Salary
+  - Per-driver pending amounts
+
+---
+
+## 🛠 Tech Stack
+
+- **Frontend:** React (Vite)
+- **Database:** Supabase (PostgreSQL – Free Tier)
+- **Hosting:** Vercel (Free Tier)
+
+---
+
+## 🚀 Live Demo
+
+🔗 **Deployed Application**  
+https://driver-payments-7kjfs6ohd-karthiks-projects-2a7a6baa.vercel.app
+
+---
+
+## 📂 GitHub Repository
+
+🔗 https://github.com/Karthik20196/driver-payments
+
+---
+
+## 🔐 Authentication
+
+No authentication implemented (as per assessment scope).
+
+---
+
+## 🧠 Business Logic Summary
+
+- **Batta Only Driver**
+  - Total trip amount paid as Batta
+  - Settled weekly
+- **Salary Only Driver**
+  - Total trip amount paid as Salary
+  - Settled monthly
+- **Batta + Salary Driver**
+  - Batta and Salary split as per route configuration
+  - Batta settled weekly, Salary settled monthly
+
+Settlement flags ensure that earnings are never paid more than once.
+
+---
+
+## ▶️ Run Locally
+
+```bash
+git clone https://github.com/Karthik20196/driver-payments.git
+cd driver-payments
+npm install
+npm run dev
